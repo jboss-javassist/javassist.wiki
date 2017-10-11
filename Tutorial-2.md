@@ -266,14 +266,13 @@ surrounded with braces.
 <p>The definition of the class <code>Point</code> after the
 modification is like this:
 
-<pre><ul>class Point {
-    int x, y;
-    void move(int dx, int dy) {
-        { System.out.println(dx); System.out.println(dy); }
-        x += dx; y += dy;
+    class Point {
+        int x, y;
+        void move(int dx, int dy) {
+            { System.out.println(dx); System.out.println(dy); }
+            x += dx; y += dy;
+        }
     }
-}
-</ul></pre>
 
 <p><code>$1</code> and <code>$2</code> are replaced with
 <code>dx</code> and <code>dy</code>, respectively.
