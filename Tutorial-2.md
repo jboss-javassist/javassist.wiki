@@ -11,7 +11,7 @@ the Java reflection API.  <code>CtClass</code> provides
 <code>getName()</code>, <code>getSuperclass()</code>,
 <code>getMethods()</code>, and so on.
 <code>CtClass</code> also provides methods for modifying a class
-definition.  It allows to add a new field, constructor, and method.
+definition.  It allows adding a new field, constructor, and method.
 Instrumenting a method body is also possible.
 
 <p>
@@ -43,13 +43,13 @@ can be obtained by <code>CtNewMethod.copy()</code>.
 <p><hr width="40%">
 
 <ul>
-Javassist does not allow to remove a method or field, but it allows
-to change the name.  So if a method is not necessary any more, it should be
+Javassist does not allow removing a method or field, but it allows
+changing the name.  So if a method is not necessary any more, it should be
 renamed and changed to be a private method by calling
 <code>setName()</code>
 and <code>setModifiers()</code> declared in <code>CtMethod</code>.
 
-<p>Javassist does not allow to add an extra parameter to an existing
+<p>Javassist does not allow adding an extra parameter to an existing
 method, either.  Instead of doing that, a new method receiving the
 extra parameter as well as the other parameters should be added to the
 same class.  For example, if you want to add an extra <code>int</code>
