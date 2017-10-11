@@ -242,11 +242,10 @@ equivalent to <code>this</code>.  If the method is static,
 <p>These variables are used as following.  Suppose that a class
 <code>Point</code>:
 
-<pre><ul>class Point {
-    int x, y;
-    void move(int dx, int dy) { x += dx; y += dy; }
-}
-</ul></pre>
+    class Point {
+        int x, y;
+        void move(int dx, int dy) { x += dx; y += dy; }
+    }
 
 <p>To print the values of <code>dx</code> and <code>dy</code>
 whenever the method <code>move()</code> is called, execute this
