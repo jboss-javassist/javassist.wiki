@@ -543,7 +543,7 @@ starting with <code>$</code> have special meaning
 
 <ul><table border=0>
 <tr>
-<td><code>$0</code>, <code>$1</code>, <code>$2</code>, ... &nbsp &nbsp</td>
+<td><code>$0</code>, <code>$1</code>, <code>$2</code>, ...</td>
 <td><code>this</code> and actual parameters</td>
 </tr>
 
@@ -593,8 +593,6 @@ the formal result type.</td>
 the class that declares the method<br>
 currently edited (the type of $0).</td>
 </tr>
-
-<tr><td>&nbsp</td></tr>
 
 </table>
 </ul>
