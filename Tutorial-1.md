@@ -36,9 +36,7 @@ object representing a class file.  It reads a class file on demand for
 constructing a <code>CtClass</code> object and records the
 constructed object for responding later accesses.
 
-To modify the definition of a class, the users must first obtain
-from a <code>ClassPool</code> object
-a reference to a <code>CtClass</code> object representing that class.
+To modify the definition of a class, the users must first obtain a reference to a <code>CtClass</code> object representing that class from a <code>ClassPool</code> object.
 <code>get()</code> in <code>ClassPool</code> is used for this purpose.
 In the case of the program shown above, the
 <code>CtClass</code> object representing a class
