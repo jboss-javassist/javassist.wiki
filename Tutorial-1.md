@@ -57,7 +57,7 @@ then returned as the resulting value of <code>get()</code>.
 
 <p>The <code>CtClass</code> object obtained from a <code>ClassPool</code>
 object can be modified
-(<a href="../Tutorial-2">details of how to modify
+(<a href="Tutorial-2">details of how to modify
 a <code>CtClass</code></a> will be presented later).
 In the example above, it is modified so that the superclass of
 <code>test.Rectangle</code> is changed into a class
