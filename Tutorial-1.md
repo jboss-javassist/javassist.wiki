@@ -22,12 +22,12 @@ representation of a class file.  A <code>CtClass</code> (compile-time
 class) object is a handle for dealing with a class file.  The
 following program is a very simple example:
 
-<ul><pre>
+```java
 ClassPool pool = ClassPool.getDefault();
 CtClass cc = pool.get("test.Rectangle");
 cc.setSuperclass(pool.get("test.Point"));
 cc.writeFile();
-</pre></ul>
+```
 
 <p>This program first obtains a <code>ClassPool</code> object, which
 controls bytecode modification with Javassist.  The
@@ -70,15 +70,15 @@ into a class file and writes it on a local disk.
 Javassist also provides a method for directly obtaining the
 modified bytecode.  To obtain the bytecode, call <code>toBytecode()</code>:
 
-<ul><pre>
+```java
 byte[] b = cc.toBytecode();
-</pre></ul>
+```
 
 <p>You can directly load the <code>CtClass</code> as well:
 
-<ul><pre>
+```java
 Class clazz = cc.toClass();
-</pre></ul>
+```
 
 <p><code>toClass()</code> requests the context class loader for the current
 thread to load the class file represented by the <code>CtClass</code>.  It
@@ -91,10 +91,10 @@ For more details, please see <a href="#toclass">this section below</a>.
 <p>To define a new class from scratch, <code>makeClass()</code>
 must be called on a <code>ClassPool</code>.
 
-<ul><pre>
+```java
 ClassPool pool = ClassPool.getDefault();
 CtClass cc = pool.makeClass("Point");
-</pre></ul>
+```
 
 <p>This program defines a class <code>Point</code>
 including no members.
@@ -123,13 +123,13 @@ not allow reloading a class.
 <p>A frozen <code>CtClass</code> can be defrost so that
 modifications of the class definition will be permitted.  For example,
 
-<ul><pre>
+```java
 CtClasss cc = ...;
     :
 cc.writeFile();
 cc.defrost();
 cc.setSuperclass(...);    // OK since the class is not frozen.
-</pre></ul>
+```
 
 <p>After <code>defrost()</code> is called, the <code>CtClass</code>
 object can be modified again.
@@ -152,13 +152,13 @@ The default value of <code>ClassPool.doPruning</code> is <code>false</code>.
 <p>To disallow pruning a particular <code>CtClass</code>,
 <code>stopPruning()</code> must be called on that object in advance:
 
-<ul><pre>
+```java
 CtClasss cc = ...;
 cc.stopPruning(true);
     :
-cc.writeFile();                             // convert to a class file.
+cc.writeFile();    // convert to a class file.
 // cc is not pruned.
-</pre></ul>
+```
 
 <p>The <code>CtClass</code> object <code>cc</code> is not pruned.
 Thus it can be defrost after <code>writeFile()</code> is called.
@@ -185,9 +185,9 @@ the system class loader.  In that case, an additional class path must be
 registered to the <code>ClassPool</code>.  Suppose that <code>pool</code>
 refers to a <code>ClassPool</code> object:
 
-<ul><pre>
+```java
 pool.insertClassPath(new ClassClassPath(this.getClass()));
-</pre></ul>
+```
 
 <p>
 This statement registers the class path that was used for loading
@@ -202,40 +202,41 @@ For example, the following code adds a directory
 <code>/usr/local/javalib</code>
 to the search path:
 
-<ul><pre>
+```java
 ClassPool pool = ClassPool.getDefault();
 pool.insertClassPath("/usr/local/javalib");
-</pre></ul>
+```
 
 <p>The search path that the users can add is not only a directory but also
 a URL:
 
-<ul><pre>
+```java
 ClassPool pool = ClassPool.getDefault();
 ClassPath cp = new URLClassPath("www.javassist.org", 80, "/java/", "org.javassist.");
 pool.insertClassPath(cp);
-</pre></ul>
+```
 
 <p>This program adds "http://www.javassist.org:80/java/" to the class search
 path.  This URL is used only for searching classes belonging to a
 package <code>org.javassist</code>.  For example, to load a class
 <code>org.javassist.test.Main</code>, its class file will be obtained from:
 
-<ul><pre>http://www.javassist.org:80/java/org/javassist/test/Main.class
-</pre></ul>
+```text
+http://www.javassist.org:80/java/org/javassist/test/Main.class
+```
 
 <p>Furthermore, you can directly give a byte array
 to a <code>ClassPool</code> object
 and construct a <code>CtClass</code> object from that array.  To do this,
 use <code>ByteArrayClassPath</code>.  For example,
 
-<ul><pre>
+```java
 ClassPool cp = ClassPool.getDefault();
 byte[] b = <em>a byte array</em>;
 String name = <em>class name</em>;
 cp.insertClassPath(new ByteArrayClassPath(name, b));
 CtClass cc = cp.get(name);
-</pre></ul>
+```
 
 <p>The obtained <code>CtClass</code> object represents
 a class defined by the class file specified by <code>b</code>.
@@ -247,11 +248,11 @@ one specified by <code>name</code>.
 <p>If you do not know the fully-qualified name of the class, then you
 can use <code>makeClass()</code> in <code>ClassPool</code>:
 
-<ul><pre>
+```java
 ClassPool cp = ClassPool.getDefault();
 InputStream ins = <em>an input stream for reading a class file</em>;
 CtClass cc = cp.makeClass(ins);
-</pre></ul>
+```
 
 <p><code>makeClass()</code> returns the <code>CtClass</code> object
 constructed from the given input stream.  You can use
@@ -313,11 +314,11 @@ the <code>ClassPool</code>.  If you call <code>detach()</code> on a
 <code>CtClass</code> object, then that <code>CtClass</code> object is
 removed from the <code>ClassPool</code>.  For example,
 
-<ul><pre>
+```java
 CtClass cc = ... ;
 cc.writeFile();
 cc.detach();
-</pre></ul>
+```
 
 <p>You must not call any method on that
 <code>CtClass</code> object after <code>detach()</code> is called.
@@ -335,10 +336,10 @@ that <code>ClassPool</code> are also garbage collected.
 To create a new instance of <code>ClassPool</code>, execute the following
 code snippet:
 
-<ul><pre>
+```java
 ClassPool cp = new ClassPool(true);
 // if needed, append an extra search path by appendClassPath()
-</pre></ul>
+```
 
 <p>This creates a <code>ClassPool</code> object that behaves as the
 default <code>ClassPool</code> returned by
@@ -356,10 +357,10 @@ which constructs a <code>ClassPool</code> object and appends the system
 search path to it.  Calling that constructor is
 equivalent to the following code:
 
-<ul><pre>
+```java
 ClassPool cp = new ClassPool();
 cp.appendSystemPath();  // or append another path by appendClassPath()
-</pre></ul>
+```
 
 <h4>Cascaded ClassPools</h4>
 
@@ -375,11 +376,11 @@ The program should create a <code>ClassPool</code> object by not calling
 Multiple <code>ClassPool</code> objects can be cascaded like
 <code>java.lang.ClassLoader</code>.  For example,
 
-<ul><pre>
+```java
 ClassPool parent = ClassPool.getDefault();
 ClassPool child = new ClassPool(parent);
 child.insertClassPath("./classes");
-</pre></ul>
+```
 
 <p>
 If <code>child.get()</code> is called, the child <code>ClassPool</code>
@@ -393,23 +394,23 @@ If <code>child.childFirstLookup</code> is true, the child
 <code>ClassPool</code> attempts to find a class file before delegating
 to the parent <code>ClassPool</code>.  For example,
 
-<ul><pre>
+```java
 ClassPool parent = ClassPool.getDefault();
 ClassPool child = new ClassPool(parent);
 child.appendSystemPath();         // the same class path as the default one.
 child.childFirstLookup = true;    // changes the behavior of the child.
-</pre></ul>
+```
 
 <h4>Changing a class name for defining a new class</h4>
 
 <p>A new class can be defined as a copy of an existing class.
 The program below does that:
 
-<ul><pre>
+```java
 ClassPool pool = ClassPool.getDefault();
 CtClass cc = pool.get("Point");
 cc.setName("Pair");
-</pre></ul>
+```
 
 <p>This program first obtains the <code>CtClass</code> object for
 class <code>Point</code>.  Then it calls <code>setName()</code> to
@@ -438,14 +439,14 @@ This is because the <code>CtClass</code> object associated with the name
 <code>Point</code> does not exist any more.
 See the followings:
 
-<ul><pre>
+```java
 ClassPool pool = ClassPool.getDefault();
 CtClass cc = pool.get("Point");
 CtClass cc1 = pool.get("Point");   // cc1 is identical to cc.
 cc.setName("Pair");
 CtClass cc2 = pool.get("Pair");    // cc2 is identical to cc.
 CtClass cc3 = pool.get("Point");   // cc3 is not identical to cc.
-</pre></ul>
+```
 
 <p><code>cc1</code> and <code>cc2</code> refer to the same instance of
 <code>CtClass</code> that <code>cc</code> does whereas
@@ -466,9 +467,9 @@ transformation.
 <code>ClassPool.getDefault()</code>, execute the following code
 snippet (this code was already <a href="#avoidmemory">shown above</a>):
 
-<ul><pre>
+```java
 ClassPool cp = new ClassPool(true);
-</pre></ul>
+```
 
 <p>If you have two <code>ClassPool</code> objects, then you can
 obtain, from each <code>ClassPool</code>, a distinct
@@ -487,22 +488,22 @@ class as a copy of <code>Point</code> since executing <code>setName()</code>
 on <code>Point</code> is rejected.
 The following code snippet is wrong:
 
-<ul><pre>
+```java
 ClassPool pool = ClassPool.getDefault();
 CtClass cc = pool.get("Point");
 cc.writeFile();
 cc.setName("Pair");    // wrong since writeFile() has been called.
-</pre></ul>
+```
 
 <p>To avoid this restriction, you should call <code>getAndRename()</code>
 in <code>ClassPool</code>.  For example,
 
-<ul><pre>
+```java
 ClassPool pool = ClassPool.getDefault();
 CtClass cc = pool.get("Point");
 cc.writeFile();
 CtClass cc2 = pool.getAndRename("Point", "Pair");
-</pre></ul>
+```
 
 <p>If <code>getAndRename()</code> is called, the <code>ClassPool</code>
 first reads <code>Point.class</code> for creating a new <code>CtClass</code>
@@ -551,7 +552,7 @@ otherwise, a <code>SecurityException</code> may be thrown.
 
 <p>The following program shows how to use <code>toClass()</code>:
 
-<ul><pre>
+```java
 public class Hello {
     public void say() {
         System.out.println("Hello");
@@ -569,7 +570,7 @@ public class Test {
         h.say();
     }
 }
-</pre></ul>
+```
 
 <p><code>Test.main()</code> inserts a call to <code>println()</code>
 in the method body of <code>say()</code> in <code>Hello</code>.  Then
@@ -585,14 +586,14 @@ modified <code>Hello</code> class would be failed
 (<code>LinkageError</code> is thrown).  For example, if
 <code>main()</code> in <code>Test</code> is something like this:
 
-<ul><pre>
+```java
 public static void main(String[] args) throws Exception {
     Hello orig = new Hello();
     ClassPool cp = ClassPool.getDefault();
     CtClass cc = cp.get("Hello");
         :
 }
-</pre></ul>
+```
 
 <p>then the original <code>Hello</code> class is loaded at the first
 line of <code>main</code> and the call to <code>toClass()</code>
@@ -607,9 +608,10 @@ this exception, you must explicitly give an appropriate class loader
 to <code>toClass()</code>.  For example, if <code>bean</code> is your
 session bean object, then the following code:
 
-<ul><pre>CtClass cc = ...;
+```java
+CtClass cc = ...;
 Class c = cc.toClass(bean.getClass().getClassLoader());
-</pre></ul>
+```
 
 <p>would work.  You should give <code>toClass()</code> the class loader
 that has loaded your program (in the above example, the class of
@@ -650,12 +652,12 @@ and throws a <em><code>ClassCastException</code></em>.
 
 <p>For example, the following code snippet throws an exception:
 
-<ul><pre>
+```java
 MyClassLoader myLoader = new MyClassLoader();
 Class clazz = myLoader.loadClass("Box");
 Object obj = clazz.newInstance();
 Box b = (Box)obj;    // this always throws ClassCastException.
-</pre></ul>
+```
 
 <p>
 The <code>Box</code> class is loaded by two class loaders.
@@ -697,7 +699,7 @@ the real loader of C.</em>
 
 <p>To understand this behavior, let's consider the following example.
 
-<ul><pre>
+```java
 public class Point {    // loaded by PL
     private int x, y;
     public int getX() { return x; }
@@ -713,7 +715,8 @@ public class Box {      // the initiator is L but the real loader is PL
 public class Window {    // loaded by a class loader L
     private Box box;
     public int getBaseX() { return box.getBaseX(); }
-}</pre></ul>
+}
+```
 
 <p>Suppose that a class <code>Window</code> is loaded by a class loader L.
 Both the initiator and the real loader of <code>Window</code> are L.
@@ -727,7 +730,7 @@ Thus L is never requested to load <code>Point</code>.
 
 <p>Next, let's consider a slightly modified example.
 
-<ul><pre>
+```java
 public class Point {
     private int x, y;
     public int getX() { return x; }
@@ -746,7 +749,8 @@ public class Window {    // loaded by a class loader L
         Point p = box.getSize();
         return w == p.getX();
     }
-}</pre></ul>
+}
+```
 
 <p>Now, the definition of <code>Window</code> also refers to
 <code>Point</code>.  In this case, the class loader L must
@@ -770,9 +774,9 @@ because of type mismatch.
 <p>This behavior is somewhat inconvenient but necessary.
 If the following statement:
 
-<ul><pre>
+```java
 Point p = box.getSize();
-</pre></ul>
+```
 
 <p>did not throw an exception,
 then the programmer of <code>Window</code> could break the encapsulation
@@ -783,13 +787,13 @@ However, the <code>Window</code> class could
 directly access the value of <code>x</code>
 if L loads <code>Point</code> with the following definition:
 
-<ul><pre>
+```java
 public class Point {
     public int x, y;    // not private
     public int getX() { return x; }
         :
 }
-</pre></ul>
+```
 
 <p>
 For more details of class loaders in Java, the following paper would
@@ -810,24 +814,24 @@ be helpful:
 <p>For example, <code>javassist.Loader</code> can be used for loading
 a particular class modified with Javassist.
 
-<ul><pre>
+```java
 import javassist.*;
 import test.Rectangle;
 
 public class Main {
   public static void main(String[] args) throws Throwable {
-     ClassPool pool = ClassPool.getDefault();
-     Loader cl = new Loader(pool);
+    ClassPool pool = ClassPool.getDefault();
+    Loader cl = new Loader(pool);
 
-     CtClass ct = pool.get("test.Rectangle");
-     ct.setSuperclass(pool.get("test.Point"));
+    CtClass ct = pool.get("test.Rectangle");
+    ct.setSuperclass(pool.get("test.Point"));
 
-     Class c = cl.loadClass("test.Rectangle");
-     Object rect = c.newInstance();
-         :
+    Class c = cl.loadClass("test.Rectangle");
+    Object rect = c.newInstance();
+        :
   }
 }
-</pre></ul>
+```
 
 <p>This program modifies a class <code>test.Rectangle</code>.  The
 superclass of <code>test.Rectangle</code> is set to a
@@ -841,12 +845,14 @@ The added event listener is
 notified when the class loader loads a class.
 The event-listener class must implement the following interface:
 
-<ul><pre>public interface Translator {
+```java
+public interface Translator {
     public void start(ClassPool pool)
         throws NotFoundException, CannotCompileException;
     public void onLoad(ClassPool pool, String classname)
         throws NotFoundException, CannotCompileException;
-}</pre></ul>
+}
+```
 
 <p>The method <code>start()</code> is called when this event listener
 is added to a <code>javassist.Loader</code> object by
@@ -858,7 +864,8 @@ can modify the definition of the loaded class.
 <p>For example, the following event listener changes all classes
 to public classes just before they are loaded.
 
-<ul><pre>public class MyTranslator implements Translator {
+```java
+public class MyTranslator implements Translator {
     void start(ClassPool pool)
         throws NotFoundException, CannotCompileException {}
     void onLoad(ClassPool pool, String classname)
@@ -867,7 +874,8 @@ to public classes just before they are loaded.
         CtClass cc = pool.get(classname);
         cc.setModifiers(Modifier.PUBLIC);
     }
-}</pre></ul>
+}
+```
 
 <p>Note that <code>onLoad()</code> does not have to call
 <code>toBytecode()</code> or <code>writeFile()</code> since
@@ -877,7 +885,7 @@ file.
 <p>To run an application class <code>MyApp</code> with a
 <code>MyTranslator</code> object, write a main class as following:
 
-<ul><pre>
+```java
 import javassist.*;
 
 public class Main2 {
@@ -889,13 +897,13 @@ public class Main2 {
      cl.run("MyApp", args);
   }
 }
-</pre></ul>
+```
 
 <p>To run this program, do:
 
-<ul><pre>
+```shell
 % java Main2 <i>arg1</i> <i>arg2</i>...
-</pre></ul>
+```
 
 <p>The class <code>MyApp</code> and the other application classes
 are translated by <code>MyTranslator</code>.
@@ -942,7 +950,8 @@ make sure whether all the classes using that class have been loaded by
 
 <p>A simple class loader using Javassist is as follows:
 
-<ul><pre>import javassist.*;
+```java
+import javassist.*;
 
 public class SampleLoader extends ClassLoader {
     /* Call MyApp.main().
@@ -978,7 +987,8 @@ public class SampleLoader extends ClassLoader {
             throw new ClassNotFoundException();
         }
     }
-}</pre></ul>
+}
+```
 
 <p>The class <code>MyApp</code> is an application program.
 To execute this program, first put the class file under the
@@ -1020,29 +1030,33 @@ shown above cannot modify the system classes at loading time.
 <em>statically</em> modified.  For example, the following program
 adds a new field <code>hiddenValue</code> to <code>java.lang.String</code>:
 
-<ul><pre>ClassPool pool = ClassPool.getDefault();
+```java
+ClassPool pool = ClassPool.getDefault();
 CtClass cc = pool.get("java.lang.String");
 CtField f = new CtField(CtClass.intType, "hiddenValue", cc);
 f.setModifiers(Modifier.PUBLIC);
 cc.addField(f);
-cc.writeFile(".");</pre></ul>
+cc.writeFile(".");
+```
 
 <p>This program produces a file <code>"./java/lang/String.class"</code>.
 
 <p>To run your program <code>MyApp</code>
 with this modified <code>String</code> class, do as follows:
 
-<ul><pre>
+```shell
 % java -Xbootclasspath/p:. MyApp <i>arg1</i> <i>arg2</i>...
-</pre></ul>
+```
 
 <p>Suppose that the definition of <code>MyApp</code> is as follows:
 
-<ul><pre>public class MyApp {
+```java
+public class MyApp {
     public static void main(String[] args) throws Exception {
         System.out.println(String.class.getField("hiddenValue").getName());
     }
-}</pre></ul>
+}
+```
 
 <p>If the modified <code>String</code> class is correctly loaded,
 <code>MyApp</code> prints <code>hiddenValue</code>.
