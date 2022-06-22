@@ -902,7 +902,7 @@ public class Main2 {
 <p>To run this program, do:
 
 ```shell
-% java Main2 <i>arg1</i> <i>arg2</i>...
+% java Main2 arg1 arg2...
 ```
 
 <p>The class <code>MyApp</code> and the other application classes
@@ -1045,7 +1045,7 @@ cc.writeFile(".");
 with this modified <code>String</code> class, do as follows:
 
 ```shell
-% java -Xbootclasspath/p:. MyApp <i>arg1</i> <i>arg2</i>...
+% java -Xbootclasspath/p:. MyApp arg1 arg2...
 ```
 
 <p>Suppose that the definition of <code>MyApp</code> is as follows:
